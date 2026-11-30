@@ -48,6 +48,16 @@ namespace Cafe.Persistence.Concrete
             return await _table.AsNoTracking().Where(filter).ToListAsync();
         }
 
+        public async Task<TEntity?> GetAsync(Expression<Func<TEntity, bool>> filter, params Expression<Func<TEntity, object>>[] includes)
+        {
+            IQueryable<TEntity> query = _table.AsNoTracking();
+
+            foreach (var include in includes)
+                query = query.Include(include);
+
+            return await query.FirstOrDefaultAsync(filter);
+        }
+
         public async Task<TEntity> GetByIdAsync(Guid id)
         {
             return await _table.FindAsync(id);

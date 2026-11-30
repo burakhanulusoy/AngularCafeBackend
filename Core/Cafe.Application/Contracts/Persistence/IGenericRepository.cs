@@ -15,7 +15,7 @@ namespace Cafe.Application.Contracts.Persistence
         Task<List<TEntity>> GetAllAsync(params Expression<Func<TEntity, object>>[] includes);
 
 
-
+        Task<TEntity?> GetAsync(Expression<Func<TEntity, bool>> filter, params Expression<Func<TEntity, object>>[] includes);
 
     }
 }

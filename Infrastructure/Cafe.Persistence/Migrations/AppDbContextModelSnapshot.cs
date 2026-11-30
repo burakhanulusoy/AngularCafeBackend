@@ -55,14 +55,6 @@ namespace Cafe.Persistence.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<string>("CreatedDay")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("CreatedMonth")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.Property<string>("CreatedYear")
                         .IsRequired()
                         .HasColumnType("text");
@@ -71,8 +63,20 @@ namespace Cafe.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("Description2")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
+
+                    b.Property<string>("MainDescriprtion")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("timestamp with time zone");
