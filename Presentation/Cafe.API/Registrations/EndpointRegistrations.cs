@@ -1,4 +1,5 @@
 ﻿using Cafe.API.Endpoints.Category;
+using Cafe.API.Endpoints.Histories;
 using Cafe.API.Endpoints.Products;
 
 namespace Cafe.API.Registrations
@@ -10,6 +11,8 @@ namespace Cafe.API.Registrations
         {
             app.RegisterCategoryEndpoints();
             app.RegisterProductEndpoints();
+            app.RegisterHistoryEndpoints();
+
 
         }
 
