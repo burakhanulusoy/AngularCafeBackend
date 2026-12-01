@@ -18,9 +18,11 @@
 
   <ItemGroup>
     <Folder Include="Controllers\" />
+    <Folder Include="wwwroot\" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\Cafe.Infrastructure\Cafe.Infrastructure.csproj" />
     <ProjectReference Include="..\..\Infrastructure\Cafe.Persistence\Cafe.Persistence.csproj" />
   </ItemGroup>
 

@@ -1,12 +1,12 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Cafe.Application.Base;
+using MediatR;
+using Microsoft.AspNetCore.Http;
 
-namespace Cafe.Application.Features.Commands.ProductCommands
-{
-    public class CreateProductCommand
-    {
-    }
-}
+namespace Cafe.Application.Features.Commands.ProductCommands;
+
+public record CreateProductCommand(
+    string? Name,
+    decimal? Price,
+    string? Description,
+    IFormFile? ImageFile,
+    Guid? CategoryId) : IRequest<BaseResult<object>>;

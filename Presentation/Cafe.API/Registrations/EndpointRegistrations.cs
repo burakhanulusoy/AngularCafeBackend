@@ -1,4 +1,5 @@
 ﻿using Cafe.API.Endpoints.Category;
+using Cafe.API.Endpoints.Products;
 
 namespace Cafe.API.Registrations
 {
@@ -8,7 +9,7 @@ namespace Cafe.API.Registrations
         public static void RegisterEndpoints(this IEndpointRouteBuilder app)
         {
             app.RegisterCategoryEndpoints();
-
+            app.RegisterProductEndpoints();
 
         }
 

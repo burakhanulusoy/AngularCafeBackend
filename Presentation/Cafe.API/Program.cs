@@ -1,6 +1,7 @@
 using Cafe.API.CustomMiddlewares;
 using Cafe.API.Registrations;
 using Cafe.Application.Extensions;
+using Cafe.Infrastructure.Extensions;
 using Cafe.Persistence.Extensions;
 using Scalar.AspNetCore;
 
@@ -9,7 +10,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddPersistenceServices(builder.Configuration)
-                .AddApplicationServices(builder.Configuration);
+                .AddApplicationServices(builder.Configuration)
+                .AddInfrastructureServices();
 
 
 builder.Services.AddControllers();
@@ -25,6 +27,8 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 app.UseMiddleware<CustomExceptionHandlingMiddleware>();
+
+app.UseStaticFiles();
 
 app.UseHttpsRedirection();
 
