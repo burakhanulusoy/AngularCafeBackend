@@ -14,11 +14,29 @@ builder.Services.AddPersistenceServices(builder.Configuration)
                 .AddInfrastructureServices();
 
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AngularPolicy", policy =>
+    {
+        policy.WithOrigins("http://localhost:4200") // Replace with your Angular app's URL
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+
+
+    });
+
+
+
+});
+
+
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+app.UseCors("AngularPolicy");
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

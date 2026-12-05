@@ -7,6 +7,6 @@ namespace Cafe.Application.Features.Commands.HistoryCommands;
 public record UpdateHistoryCommand(Guid Id,
                                    string? Description,
                                    string? CreatedYear,
-                                   string? MainDescriprtion,
+                                   string? MainDescription,
                                    IFormFile? ImageFile,
                                    string? Description2) : IRequest<BaseResult<object>>;

@@ -10,7 +10,7 @@ namespace Cafe.Application.Validators.HistoryValidators
 
         public CreateHistoryValidator()
         {
-            RuleFor(x => x.MainDescriprtion)
+            RuleFor(x => x.MainDescription)
                 .NotEmpty().WithMessage("Ana açýklama boþ olamaz.")
                 .MaximumLength(2000).WithMessage("Ana açýklama en fazla 2000 karakter olabilir.");
 

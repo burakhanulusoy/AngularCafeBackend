@@ -64,7 +64,6 @@ namespace Cafe.Persistence.Migrations
                         .HasColumnType("text");
 
                     b.Property<string>("Description2")
-                        .IsRequired()
                         .HasColumnType("text");
 
                     b.Property<string>("ImageUrl")
@@ -74,7 +73,7 @@ namespace Cafe.Persistence.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("boolean");
 
-                    b.Property<string>("MainDescriprtion")
+                    b.Property<string>("MainDescription")
                         .IsRequired()
                         .HasColumnType("text");
 

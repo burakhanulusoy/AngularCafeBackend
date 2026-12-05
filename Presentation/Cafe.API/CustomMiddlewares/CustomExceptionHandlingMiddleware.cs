@@ -4,7 +4,7 @@ using System.Diagnostics;
 
 namespace Cafe.API.CustomMiddlewares
 {
-    public class CustomExceptionHandlingMiddleware(RequestDelegate next)
+    public class CustomExceptionHandlingMiddleware(RequestDelegate next, ILogger<CustomExceptionHandlingMiddleware> logger)
     {
 
         public async Task InvokeAsync(HttpContext context)
@@ -37,6 +37,7 @@ namespace Cafe.API.CustomMiddlewares
             }
             catch (Exception ex)
             {
+                logger.LogError(ex, "Beklenmeyen hata");   // ← bu satır gerçek hatayı konsola yazar
 
 
                 var traceId = Activity.Current?.TraceId.ToString() ?? context.TraceIdentifier;
