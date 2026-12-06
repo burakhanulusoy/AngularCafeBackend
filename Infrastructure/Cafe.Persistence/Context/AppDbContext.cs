@@ -40,6 +40,7 @@ namespace Cafe.Persistence.Context
         public DbSet<Category> Categories { get; set; }
         public DbSet<Message> Messages { get; set; }
         public DbSet<History> Histories { get; set; }
+        public DbSet<Example> Examples { get; set; }
 
 
 
