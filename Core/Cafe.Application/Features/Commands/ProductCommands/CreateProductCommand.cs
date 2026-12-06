@@ -3,10 +3,11 @@ using MediatR;
 using Microsoft.AspNetCore.Http;
 
 namespace Cafe.Application.Features.Commands.ProductCommands;
-
-public record CreateProductCommand(
-    string? Name,
-    decimal? Price,
-    string? Description,
-    IFormFile? ImageFile,
-    Guid? CategoryId) : IRequest<BaseResult<object>>;
+public record CreateProductCommand : IRequest<BaseResult<object>>
+{
+    public string? Name { get; init; }
+    public decimal? Price { get; init; }
+    public string? Description { get; init; }
+    public Guid? CategoryId { get; init; }
+    public IFormFile? ImageFile { get; init; }
+}

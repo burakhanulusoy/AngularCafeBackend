@@ -4,5 +4,6 @@ public record GetProductByIdQueryResult(Guid Id,
                                         string Name,
                                         decimal Price,
                                         string Description,
-                                        string ImageUrl
+                                        string ImageUrl,
+                                        Guid CategoryId
                                         );

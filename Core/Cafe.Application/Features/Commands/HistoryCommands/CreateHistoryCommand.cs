@@ -3,10 +3,11 @@ using MediatR;
 using Microsoft.AspNetCore.Http;
 
 namespace Cafe.Application.Features.Commands.HistoryCommands;
-
-public record CreateHistoryCommand(
-                                   string? Description,
-                                   string? CreatedYear,
-                                   string? MainDescription,
-                                   IFormFile? ImageFile,
-                                   string? Description2) : IRequest<BaseResult<object>>;
+public record CreateHistoryCommand : IRequest<BaseResult<object>>
+{
+    public string? Description { get; init; }
+    public string? CreatedYear { get; init; }
+    public string? MainDescription { get; init; }
+    public string? Description2 { get; init; }
+    public IFormFile? ImageFile { get; init; }
+}
