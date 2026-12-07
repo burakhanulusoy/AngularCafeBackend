@@ -67,6 +67,14 @@ namespace Cafe.API.Endpoints.Category
               .Produces<BaseResult<object>>(StatusCodes.Status400BadRequest);
 
 
+            categories.MapGet("with-products", async (IMediator mediator) =>
+            {
+                var response = await mediator.Send(new GetCategoriesWithProductsQuery());
+
+                return response.IsSuccessful ? Results.Ok(response) : Results.BadRequest(response);
+
+
+            }).Produces<BaseResult<List<GetCategoriesWithProductsQueryResult>>>(StatusCodes.Status200OK);
 
 
         }
