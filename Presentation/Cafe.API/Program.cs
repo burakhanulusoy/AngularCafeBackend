@@ -4,6 +4,7 @@ using Cafe.Application.Extensions;
 using Cafe.Infrastructure.Extensions;
 using Cafe.Persistence.Extensions;
 using Scalar.AspNetCore;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -27,6 +28,13 @@ builder.Services.AddCors(options =>
 
 
 
+});
+
+//enumlarý jsonda yazý olaarak göderiyoruz.
+
+builder.Services.ConfigureHttpJsonOptions(options =>
+{
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter());
 });
 
 

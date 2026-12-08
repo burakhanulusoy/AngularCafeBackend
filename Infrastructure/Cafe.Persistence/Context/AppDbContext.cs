@@ -42,6 +42,7 @@ namespace Cafe.Persistence.Context
         public DbSet<History> Histories { get; set; }
         public DbSet<Example> Examples { get; set; }
         public DbSet<Banner> Banners { get; set; }
+        public DbSet<Contact> Contacts { get; set; }
 
 
 

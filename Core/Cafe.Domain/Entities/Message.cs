@@ -8,7 +8,7 @@ namespace Cafe.Domain.Entities
         public string Name { get; set; }
         public string Content { get; set; }
         public string Email { get; set; }
-        public MessageStatus MessageStatus { get; set; }
+        public MessageStatus MessageStatus { get; set; } = MessageStatus.Pending;
 
 
 

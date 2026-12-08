@@ -3,6 +3,7 @@ using Cafe.API.Endpoints.Category;
 using Cafe.API.Endpoints.Contacts;
 using Cafe.API.Endpoints.Example;
 using Cafe.API.Endpoints.Histories;
+using Cafe.API.Endpoints.Messages;
 using Cafe.API.Endpoints.Products;
 
 namespace Cafe.API.Registrations
@@ -18,7 +19,7 @@ namespace Cafe.API.Registrations
             app.RegisterExampleEndpoints();
             app.RegisterBannerEndpoints();
             app.RegisterContactEndpoints();
-
+            app.RegisterMessageEndpoints();
         }
 
 
