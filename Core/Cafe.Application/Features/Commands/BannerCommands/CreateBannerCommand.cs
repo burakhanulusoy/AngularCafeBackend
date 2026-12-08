@@ -5,6 +5,6 @@ using Microsoft.AspNetCore.Http;
 namespace Cafe.Application.Features.Commands.BannerCommands;
 
 public record CreateBannerCommand(
-                                  string Title,
-                                  string Description,
-                                  IFormFile ImageFile) : IRequest<BaseResult<object>>;
+                                  string? Title,
+                                  string? Description,
+                                  IFormFile? ImageFile) : IRequest<BaseResult<object>>;

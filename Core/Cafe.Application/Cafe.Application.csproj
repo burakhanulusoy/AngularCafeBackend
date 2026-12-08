@@ -18,9 +18,4 @@
     <ProjectReference Include="..\Cafe.Domain\Cafe.Domain.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Features\Queries\BannerQueries\" />
-    <Folder Include="Features\Results\BannerResults\" />
-  </ItemGroup>
-
 </Project>
